@@ -43,404 +43,7 @@
 <body class="rep-body">
 
 
-    <!-- =========================================================
-         TOP NAVBAR
-         EXACT DASHBOARD NAVBAR STRUCTURE
-    ========================================================== -->
-
-    <nav class="navbar navbar-expand-lg rep-navbar sticky-top">
-
-        <div class="container-fluid px-4">
-
-
-            <!-- BRAND -->
-
-            <a
-                class="navbar-brand d-flex align-items-center gap-2 fw-bold"
-                href="../index.html"
-            >
-
-                <i class="bi bi-buildings-fill text-primary"></i>
-
-                REPMS
-
-            </a>
-
-
-            <!-- MOBILE TOGGLES -->
-
-            <div class="d-flex align-items-center gap-3 d-lg-none">
-
-                <button
-                    class="btn btn-link text-muted p-0 border-0 theme-toggle-btn"
-                    type="button"
-                    aria-label="Toggle theme"
-                >
-
-                    <i class="bi bi-moon-fill fs-5 theme-icon"></i>
-
-                </button>
-
-
-                <button
-                    class="navbar-toggler border-0 p-0 text-muted"
-                    type="button"
-                    data-bs-toggle="collapse"
-                    data-bs-target="#topNavbar"
-                    aria-controls="topNavbar"
-                    aria-expanded="false"
-                    aria-label="Toggle navigation"
-                >
-
-                    <i class="bi bi-list fs-2"></i>
-
-                </button>
-
-            </div>
-
-
-            <!-- COLLAPSIBLE NAVBAR -->
-
-            <div
-                class="collapse navbar-collapse"
-                id="topNavbar"
-            >
-
-
-                <!-- NAVIGATION -->
-
-                <ul
-                    class="navbar-nav me-auto mb-2 mb-lg-0 gap-1 mt-3 mt-lg-0"
-                >
-
-
-                    <!-- DASHBOARD -->
-
-                    <li class="nav-item">
-
-                        <a
-                            class="nav-link"
-                            href="../index.html"
-                        >
-
-                            <i class="bi bi-speedometer2 me-1 d-none d-lg-inline"></i>
-
-                            Dashboard
-
-                        </a>
-
-                    </li>
-
-
-                    <!-- PORTFOLIO -->
-
-                    <li class="nav-item">
-
-                        <a
-                            class="nav-link"
-                            href="portfolio.html"
-                        >
-
-                            <i class="bi bi-building me-1 d-none d-lg-inline"></i>
-
-                            Portfolio
-
-                        </a>
-
-                    </li>
-
-
-                    <!-- TENANTS -->
-
-                    <li class="nav-item">
-
-                        <a
-                            class="nav-link"
-                            href="tenants.html"
-                        >
-
-                            <i class="bi bi-people me-1 d-none d-lg-inline"></i>
-
-                            Tenants
-
-                        </a>
-
-                    </li>
-
-
-                    <!-- LEASES - ACTIVE -->
-
-                    <li class="nav-item">
-
-                        <a
-                            class="nav-link active"
-                            href="leases.html"
-                        >
-
-                            <i class="bi bi-file-earmark-text me-1 d-none d-lg-inline"></i>
-
-                            Leases
-
-                        </a>
-
-                    </li>
-
-
-                    <!-- FINANCIALS -->
-
-                    <li class="nav-item">
-
-                        <a
-                            class="nav-link"
-                            href="../dev3/financial.html"
-                        >
-
-                            <i class="bi bi-cash-coin me-1 d-none d-lg-inline"></i>
-
-                            Financials
-
-                        </a>
-
-                    </li>
-
-
-                    <!-- MAINTENANCE -->
-
-                    <li class="nav-item">
-
-                        <a
-                            class="nav-link"
-                            href="../dev3/maintenance.html"
-                        >
-
-                            <i class="bi bi-tools me-1 d-none d-lg-inline"></i>
-
-                            Maintenance
-
-                        </a>
-
-                    </li>
-
-
-                    <!-- LEASING -->
-
-                    <li class="nav-item">
-
-                        <a
-                            class="nav-link"
-                            href="leasing.html"
-                        >
-
-                            <i class="bi bi-key me-1 d-none d-lg-inline"></i>
-
-                            Leasing
-
-                        </a>
-
-                    </li>
-
-
-                    <!-- ANALYTICS -->
-
-                    <li class="nav-item">
-
-                        <a
-                            class="nav-link"
-                            href="analytics.html"
-                        >
-
-                            <i class="bi bi-graph-up-arrow me-1 d-none d-lg-inline"></i>
-
-                            Analytics
-
-                        </a>
-
-                    </li>
-
-                </ul>
-
-
-                <!-- =====================================================
-                     RIGHT SIDE UTILITIES
-                ====================================================== -->
-
-                <div
-                    class="d-flex flex-column flex-lg-row align-items-lg-center gap-3 mt-3 mt-lg-0"
-                >
-
-
-                    <!-- SEARCH -->
-
-                    <div
-                        class="d-flex align-items-center rounded px-3 py-1 search-wrapper"
-                    >
-
-                        <i class="bi bi-search text-muted me-2"></i>
-
-                        <input
-                            type="text"
-                            class="bg-transparent border-0 w-100"
-                            placeholder="Search..."
-                            style="
-                                outline: none;
-                                font-size: 0.875rem;
-                                color: var(--color-text-main);
-                            "
-                        >
-
-                        <kbd class="d-none d-md-block search-kbd">
-                            Ctrl K
-                        </kbd>
-
-                    </div>
-
-
-                    <!-- THEME + NOTIFICATION -->
-
-                    <div
-                        class="d-none d-lg-flex align-items-center gap-3"
-                    >
-
-                        <!-- THEME -->
-
-                        <button
-                            class="btn btn-link text-muted p-0 border-0 theme-toggle-btn"
-                            type="button"
-                            aria-label="Toggle theme"
-                        >
-
-                            <i class="bi bi-moon-fill fs-5 theme-icon"></i>
-
-                        </button>
-
-
-                        <!-- NOTIFICATION -->
-
-                        <div
-                            class="position-relative cursor-pointer text-muted"
-                        >
-
-                            <i class="bi bi-bell fs-5"></i>
-
-                            <span
-                                class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger"
-                                style="font-size: 0.55rem;"
-                            >
-                                3
-                            </span>
-
-                        </div>
-
-                    </div>
-
-
-                    <!-- USER DROPDOWN -->
-
-                    <div class="dropdown">
-
-                        <button
-                            class="btn btn-link text-decoration-none p-0 d-flex align-items-center gap-2 w-100"
-                            type="button"
-                            data-bs-toggle="dropdown"
-                            aria-expanded="false"
-                        >
-
-                            <img
-                                src="https://i.pravatar.cc/32?img=47"
-                                alt="User"
-                                class="rounded-circle"
-                                width="32"
-                                height="32"
-                            >
-
-                            <div class="text-start d-lg-none">
-
-                                <div
-                                    class="fw-bold lh-1 user-name-label"
-                                    style="
-                                        font-size: 0.9rem;
-                                        color: var(--color-text-heading);
-                                    "
-                                ></div>
-
-                                <div
-                                    class="text-muted user-role-label"
-                                    style="font-size: 0.75rem;"
-                                ></div>
-
-                            </div>
-
-                        </button>
-
-
-                        <ul
-                            class="dropdown-menu dropdown-menu-lg-end shadow-sm border mt-2 mt-lg-3"
-                            style="
-                                border-color: var(--color-border-card) !important;
-                                background-color: var(--color-bg-surface);
-                            "
-                        >
-
-                            <li>
-                                <div class="dropdown-item-text fw-bold d-none d-lg-block user-name-label"></div>
-                            </li>
-
-                            <li>
-                                <div class="dropdown-item-text text-muted small d-none d-lg-block mb-2 user-role-label"></div>
-                            </li>
-
-                            <li>
-                                <a class="dropdown-item" href="#">
-                                    Profile Settings
-                                </a>
-                            </li>
-
-                            <li>
-                                <a class="dropdown-item" href="#">
-                                    Manage Access
-                                </a>
-                            </li>
-
-                            <li>
-                                <hr class="dropdown-divider border-secondary">
-                            </li>
-
-                            <li>
-                                <a
-                                    class="dropdown-item text-danger"
-                                    href="../login.html"
-                                >
-                                    Sign Out
-                                </a>
-                            </li>
-
-                        </ul>
-
-                    </div>
-
-
-                    <!-- ACTION -->
-
-                    <button
-                        class="btn btn-primary btn-sm ms-lg-2 mt-2 mt-lg-0"
-                        type="button"
-                        data-bs-toggle="offcanvas"
-                        data-bs-target="#quickActionDrawer"
-                    >
-
-                        <i class="bi bi-plus-lg"></i>
-
-                        Action
-
-                    </button>
-
-                </div>
-
-            </div>
-
-        </div>
-
-    </nav>
+    <nav id="appNav" class="navbar navbar-expand-lg rep-navbar sticky-top" data-page="leases" data-action="1"></nav>
 
 
 
@@ -475,6 +78,7 @@
                 <button
                     class="btn btn-outline-secondary btn-sm"
                     type="button"
+                    id="exportLeasesBtn"
                 >
 
                     <i class="bi bi-download me-1"></i>
@@ -528,12 +132,12 @@
 
                     </div>
 
-                    <div class="rep-kpi__value font-mono">
-                        1,340
+                    <div class="rep-kpi__value font-mono" id="kpiActiveLeases">
+                        —
                     </div>
 
-                    <div class="rep-kpi__trend text-success">
-                        98.2% occupancy
+                    <div class="rep-kpi__trend text-success" id="kpiActiveLeasesTrend">
+                        Loading portfolio...
                     </div>
 
                 </div>
@@ -559,12 +163,12 @@
 
                     </div>
 
-                    <div class="rep-kpi__value font-mono">
-                        42
+                    <div class="rep-kpi__value font-mono" id="kpiEscalations">
+                        —
                     </div>
 
-                    <div class="rep-kpi__trend text-muted">
-                        Q4 · Avg +3.8%
+                    <div class="rep-kpi__trend text-muted" id="kpiEscalationsTrend">
+                        Loading escalations...
                     </div>
 
                 </div>
@@ -590,12 +194,12 @@
 
                     </div>
 
-                    <div class="rep-kpi__value font-mono">
-                        24
+                    <div class="rep-kpi__value font-mono" id="kpiNegotiations">
+                        —
                     </div>
 
-                    <div class="rep-kpi__trend text-muted">
-                        $480K ARR at stake
+                    <div class="rep-kpi__trend text-muted" id="kpiNegotiationsTrend">
+                        Loading ARR...
                     </div>
 
                 </div>
@@ -621,12 +225,12 @@
 
                     </div>
 
-                    <div class="rep-kpi__value font-mono">
-                        16
+                    <div class="rep-kpi__value font-mono" id="kpiExpiring90">
+                        —
                     </div>
 
-                    <div class="rep-kpi__trend text-danger">
-                        8 non-renewed
+                    <div class="rep-kpi__trend text-danger" id="kpiExpiring90Trend">
+                        Loading expirations...
                     </div>
 
                 </div>
@@ -643,7 +247,7 @@
 
         <div class="rep-card p-4 mb-4">
 
-            <div class="d-flex justify-content-between align-items-center mb-4">
+            <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-2">
 
                 <div>
 
@@ -657,10 +261,14 @@
 
                 </div>
 
+                <button type="button" class="btn btn-outline-secondary btn-sm d-none" id="clearStageFilterBtn">
+                    Show All Stages
+                </button>
+
             </div>
 
 
-            <div class="row g-2">
+            <div class="row g-2" id="leasePipelineStages">
 
 
                 <!-- DRAFT -->
@@ -668,19 +276,21 @@
                 <div class="col-6 col-md-4 col-xl-2">
 
                     <button
+                        type="button"
                         class="btn btn-outline-secondary w-100 text-start p-3 lease-stage"
+                        data-stage="draft"
                     >
 
-                        <div class="text-muted small">
+                        <div class="small stage-label">
                             Draft
                         </div>
 
-                        <div class="fs-4 fw-bold font-mono">
-                            8
+                        <div class="fs-4 fw-bold font-mono stage-count">
+                            0
                         </div>
 
-                        <div class="small text-muted">
-                            $184K
+                        <div class="small stage-value">
+                            $0
                         </div>
 
                     </button>
@@ -693,19 +303,21 @@
                 <div class="col-6 col-md-4 col-xl-2">
 
                     <button
+                        type="button"
                         class="btn btn-outline-secondary w-100 text-start p-3 lease-stage"
+                        data-stage="legal"
                     >
 
-                        <div class="text-muted small">
+                        <div class="small stage-label">
                             Legal Review
                         </div>
 
-                        <div class="fs-4 fw-bold font-mono">
-                            5
+                        <div class="fs-4 fw-bold font-mono stage-count">
+                            0
                         </div>
 
-                        <div class="small text-muted">
-                            $126K
+                        <div class="small stage-value">
+                            $0
                         </div>
 
                     </button>
@@ -718,19 +330,21 @@
                 <div class="col-6 col-md-4 col-xl-2">
 
                     <button
+                        type="button"
                         class="btn btn-outline-secondary w-100 text-start p-3 lease-stage"
+                        data-stage="signature"
                     >
 
-                        <div class="text-muted small">
+                        <div class="small stage-label">
                             Signature Pending
                         </div>
 
-                        <div class="fs-4 fw-bold font-mono">
-                            12
+                        <div class="fs-4 fw-bold font-mono stage-count">
+                            0
                         </div>
 
-                        <div class="small text-muted">
-                            $310K
+                        <div class="small stage-value">
+                            $0
                         </div>
 
                     </button>
@@ -743,19 +357,21 @@
                 <div class="col-6 col-md-4 col-xl-2">
 
                     <button
-                        class="btn btn-primary w-100 text-start p-3 lease-stage"
+                        type="button"
+                        class="btn btn-outline-secondary w-100 text-start p-3 lease-stage"
+                        data-stage="active"
                     >
 
-                        <div class="small">
+                        <div class="small stage-label">
                             Active Executed
                         </div>
 
-                        <div class="fs-4 fw-bold font-mono">
-                            1,340
+                        <div class="fs-4 fw-bold font-mono stage-count">
+                            0
                         </div>
 
-                        <div class="small opacity-75">
-                            Current
+                        <div class="small stage-value">
+                            $0
                         </div>
 
                     </button>
@@ -768,19 +384,21 @@
                 <div class="col-6 col-md-4 col-xl-2">
 
                     <button
+                        type="button"
                         class="btn btn-outline-secondary w-100 text-start p-3 lease-stage"
+                        data-stage="renewal"
                     >
 
-                        <div class="text-muted small">
+                        <div class="small stage-label">
                             Renewal Review
                         </div>
 
-                        <div class="fs-4 fw-bold font-mono">
-                            24
+                        <div class="fs-4 fw-bold font-mono stage-count">
+                            0
                         </div>
 
-                        <div class="small text-muted">
-                            $480K ARR
+                        <div class="small stage-value">
+                            $0
                         </div>
 
                     </button>
@@ -793,19 +411,21 @@
                 <div class="col-6 col-md-4 col-xl-2">
 
                     <button
+                        type="button"
                         class="btn btn-outline-secondary w-100 text-start p-3 lease-stage"
+                        data-stage="expired"
                     >
 
-                        <div class="text-muted small">
+                        <div class="small stage-label">
                             Expired / M-to-M
                         </div>
 
-                        <div class="fs-4 fw-bold font-mono">
-                            12
+                        <div class="fs-4 fw-bold font-mono stage-count">
+                            0
                         </div>
 
-                        <div class="small text-muted">
-                            $212K
+                        <div class="small stage-value">
+                            $0
                         </div>
 
                     </button>
@@ -841,8 +461,8 @@
 
                 </div>
 
-                <span class="badge bg-warning-subtle text-warning border border-warning">
-                    42 Upcoming
+                <span class="badge bg-warning-subtle text-warning border border-warning" id="escalationCountBadge">
+                    0 Upcoming
                 </span>
 
             </div>
@@ -904,206 +524,7 @@
                     </thead>
 
 
-                    <tbody>
-
-
-                        <tr>
-
-                            <td class="px-4">
-
-                                <div class="fw-semibold">
-                                    #LSE-2024-892
-                                </div>
-
-                                <div class="small text-muted">
-                                    Apex Capital LLC
-                                </div>
-
-                            </td>
-
-                            <td>
-                                Skyline Tower — 1201
-                            </td>
-
-                            <td>
-                                Fixed 3.5% Annual
-                            </td>
-
-                            <td class="font-mono">
-                                $14,250
-                            </td>
-
-                            <td class="font-mono text-success">
-                                $14,749
-                            </td>
-
-                            <td>
-                                Jan 01, 2027
-                            </td>
-
-                            <td>
-                                Nov 02, 2026
-                            </td>
-
-                            <td class="px-4">
-
-                                <span class="badge bg-warning-subtle text-warning">
-                                    Pending Review
-                                </span>
-
-                            </td>
-
-                        </tr>
-
-
-                        <tr>
-
-                            <td class="px-4">
-
-                                <div class="fw-semibold">
-                                    #LSE-2025-117
-                                </div>
-
-                                <div class="small text-muted">
-                                    OmniHealth Diagnostics
-                                </div>
-
-                            </td>
-
-                            <td>
-                                Skyline Tower — 802
-                            </td>
-
-                            <td>
-                                CPI Index + 1.5%
-                            </td>
-
-                            <td class="font-mono">
-                                $18,750
-                            </td>
-
-                            <td class="font-mono text-success">
-                                $19,406
-                            </td>
-
-                            <td>
-                                Dec 01, 2026
-                            </td>
-
-                            <td>
-                                Oct 02, 2026
-                            </td>
-
-                            <td class="px-4">
-
-                                <span class="badge bg-success-subtle text-success">
-                                    Notice Sent
-                                </span>
-
-                            </td>
-
-                        </tr>
-
-
-                        <tr>
-
-                            <td class="px-4">
-
-                                <div class="fw-semibold">
-                                    #LSE-2023-441
-                                </div>
-
-                                <div class="small text-muted">
-                                    Bluefin Logistics
-                                </div>
-
-                            </td>
-
-                            <td>
-                                Metro Logistics — B-14
-                            </td>
-
-                            <td>
-                                Stepped Rate
-                            </td>
-
-                            <td class="font-mono">
-                                $22,400
-                            </td>
-
-                            <td class="font-mono text-success">
-                                $23,184
-                            </td>
-
-                            <td>
-                                Jan 01, 2027
-                            </td>
-
-                            <td>
-                                Nov 02, 2026
-                            </td>
-
-                            <td class="px-4">
-
-                                <span class="badge bg-primary-subtle text-primary">
-                                    Executed
-                                </span>
-
-                            </td>
-
-                        </tr>
-
-
-                        <tr>
-
-                            <td class="px-4">
-
-                                <div class="fw-semibold">
-                                    #LSE-2025-672
-                                </div>
-
-                                <div class="small text-muted">
-                                    Redwood Hospitality
-                                </div>
-
-                            </td>
-
-                            <td>
-                                Grand Plaza — R-14
-                            </td>
-
-                            <td>
-                                Fixed 4% Annual
-                            </td>
-
-                            <td class="font-mono">
-                                $13,450
-                            </td>
-
-                            <td class="font-mono text-success">
-                                $13,988
-                            </td>
-
-                            <td>
-                                Feb 01, 2027
-                            </td>
-
-                            <td>
-                                Dec 03, 2026
-                            </td>
-
-                            <td class="px-4">
-
-                                <span class="badge bg-warning-subtle text-warning">
-                                    Pending Review
-                                </span>
-
-                            </td>
-
-                        </tr>
-
-
-                    </tbody>
+                    <tbody id="escalationTableBody"></tbody>
 
                 </table>
 
@@ -1130,14 +551,14 @@
                         Master Lease Register
                     </h3>
 
-                    <p class="text-muted small mb-0">
+                    <p class="text-muted small mb-0" id="masterLeaseSubtitle">
                         Complete lease agreement inventory
                     </p>
 
                 </div>
 
-                <span class="text-muted small">
-                    1,340 active records
+                <span class="text-muted small" id="masterLeaseCountBadge">
+                    0 records
                 </span>
 
             </div>
@@ -1199,264 +620,7 @@
                     </thead>
 
 
-                    <tbody>
-
-
-                        <tr>
-
-                            <td class="px-4 font-mono">
-                                #LSE-2024-892
-                            </td>
-
-                            <td>
-                                Apex Capital LLC
-                            </td>
-
-                            <td>
-                                Commercial
-                            </td>
-
-                            <td>
-                                Jan 2023 – Dec 2026
-                            </td>
-
-                            <td class="font-mono">
-                                $14,250
-                            </td>
-
-                            <td>
-                                Fixed 3.5%
-                            </td>
-
-                            <td>
-                                <span class="badge bg-success-subtle text-success">
-                                    Active Executed
-                                </span>
-                            </td>
-
-                            <td class="px-4 text-end">
-
-                                <button
-                                    class="btn btn-sm btn-outline-primary"
-                                    data-bs-toggle="modal"
-                                    data-bs-target="#leaseDocumentModal"
-                                >
-
-                                    <i class="bi bi-file-earmark-text me-1"></i>
-
-                                    View Agreement
-
-                                </button>
-
-                            </td>
-
-                        </tr>
-
-
-                        <tr>
-
-                            <td class="px-4 font-mono">
-                                #LSE-2025-117
-                            </td>
-
-                            <td>
-                                OmniHealth Diagnostics
-                            </td>
-
-                            <td>
-                                Commercial
-                            </td>
-
-                            <td>
-                                Jul 2022 – Jun 2027
-                            </td>
-
-                            <td class="font-mono">
-                                $18,750
-                            </td>
-
-                            <td>
-                                CPI + 1.5%
-                            </td>
-
-                            <td>
-                                <span class="badge bg-success-subtle text-success">
-                                    Active Executed
-                                </span>
-                            </td>
-
-                            <td class="px-4 text-end">
-
-                                <button
-                                    class="btn btn-sm btn-outline-primary"
-                                    data-bs-toggle="modal"
-                                    data-bs-target="#leaseDocumentModal"
-                                >
-
-                                    <i class="bi bi-file-earmark-text me-1"></i>
-
-                                    View Agreement
-
-                                </button>
-
-                            </td>
-
-                        </tr>
-
-
-                        <tr>
-
-                            <td class="px-4 font-mono">
-                                #LSE-2023-441
-                            </td>
-
-                            <td>
-                                Bluefin Logistics
-                            </td>
-
-                            <td>
-                                Industrial
-                            </td>
-
-                            <td>
-                                Jan 2024 – Dec 2028
-                            </td>
-
-                            <td class="font-mono">
-                                $22,400
-                            </td>
-
-                            <td>
-                                Stepped Rate
-                            </td>
-
-                            <td>
-                                <span class="badge bg-success-subtle text-success">
-                                    Active Executed
-                                </span>
-                            </td>
-
-                            <td class="px-4 text-end">
-
-                                <button
-                                    class="btn btn-sm btn-outline-primary"
-                                    data-bs-toggle="modal"
-                                    data-bs-target="#leaseDocumentModal"
-                                >
-
-                                    <i class="bi bi-file-earmark-text me-1"></i>
-
-                                    View Agreement
-
-                                </button>
-
-                            </td>
-
-                        </tr>
-
-
-                        <tr>
-
-                            <td class="px-4 font-mono">
-                                #LSE-2026-018
-                            </td>
-
-                            <td>
-                                Horizon Consulting
-                            </td>
-
-                            <td>
-                                Commercial
-                            </td>
-
-                            <td>
-                                Oct 2026 – Sep 2031
-                            </td>
-
-                            <td class="font-mono">
-                                $11,200
-                            </td>
-
-                            <td>
-                                Fixed 4%
-                            </td>
-
-                            <td>
-                                <span class="badge bg-warning-subtle text-warning">
-                                    Renewal Review
-                                </span>
-                            </td>
-
-                            <td class="px-4 text-end">
-
-                                <button
-                                    class="btn btn-sm btn-outline-primary"
-                                    data-bs-toggle="modal"
-                                    data-bs-target="#leaseDocumentModal"
-                                >
-
-                                    <i class="bi bi-file-earmark-text me-1"></i>
-
-                                    View Agreement
-
-                                </button>
-
-                            </td>
-
-                        </tr>
-
-
-                        <tr>
-
-                            <td class="px-4 font-mono">
-                                #LSE-2026-031
-                            </td>
-
-                            <td>
-                                Nova Green Foods
-                            </td>
-
-                            <td>
-                                Retail
-                            </td>
-
-                            <td>
-                                Sep 2026 – Aug 2029
-                            </td>
-
-                            <td class="font-mono">
-                                $7,600
-                            </td>
-
-                            <td>
-                                Fixed 3%
-                            </td>
-
-                            <td>
-                                <span class="badge bg-info-subtle text-info">
-                                    Signature Pending
-                                </span>
-                            </td>
-
-                            <td class="px-4 text-end">
-
-                                <button
-                                    class="btn btn-sm btn-outline-primary"
-                                    data-bs-toggle="modal"
-                                    data-bs-target="#leaseDocumentModal"
-                                >
-
-                                    <i class="bi bi-file-earmark-text me-1"></i>
-
-                                    View Agreement
-
-                                </button>
-
-                            </td>
-
-                        </tr>
-
-                    </tbody>
+                    <tbody id="masterLeaseTableBody"></tbody>
 
                 </table>
 
@@ -1467,45 +631,13 @@
 
             <div class="p-3 border-top d-flex justify-content-between align-items-center">
 
-                <span class="text-muted small">
-                    Showing 1–5 of 1,340 leases
+                <span class="text-muted small" id="leasePaginationInfo">
+                    Showing 0 leases
                 </span>
 
                 <nav>
 
-                    <ul class="pagination pagination-sm mb-0">
-
-                        <li class="page-item disabled">
-                            <a class="page-link" href="#">
-                                Previous
-                            </a>
-                        </li>
-
-                        <li class="page-item active">
-                            <a class="page-link" href="#">
-                                1
-                            </a>
-                        </li>
-
-                        <li class="page-item">
-                            <a class="page-link" href="#">
-                                2
-                            </a>
-                        </li>
-
-                        <li class="page-item">
-                            <a class="page-link" href="#">
-                                3
-                            </a>
-                        </li>
-
-                        <li class="page-item">
-                            <a class="page-link" href="#">
-                                Next
-                            </a>
-                        </li>
-
-                    </ul>
+                    <ul class="pagination pagination-sm mb-0" id="leasePaginationControls"></ul>
 
                 </nav>
 
@@ -1532,83 +664,7 @@
                     </h3>
 
 
-                    <div class="list-group list-group-flush">
-
-                        <div class="list-group-item bg-transparent px-0">
-
-                            <div class="d-flex justify-content-between">
-
-                                <div>
-
-                                    <div class="fw-semibold">
-                                        8 leases expiring within 90 days
-                                    </div>
-
-                                    <div class="text-muted small">
-                                        Renewal action required
-                                    </div>
-
-                                </div>
-
-                                <span class="badge bg-danger-subtle text-danger">
-                                    High
-                                </span>
-
-                            </div>
-
-                        </div>
-
-
-                        <div class="list-group-item bg-transparent px-0">
-
-                            <div class="d-flex justify-content-between">
-
-                                <div>
-
-                                    <div class="fw-semibold">
-                                        12 signatures pending
-                                    </div>
-
-                                    <div class="text-muted small">
-                                        Documents awaiting execution
-                                    </div>
-
-                                </div>
-
-                                <span class="badge bg-warning-subtle text-warning">
-                                    Pending
-                                </span>
-
-                            </div>
-
-                        </div>
-
-
-                        <div class="list-group-item bg-transparent px-0">
-
-                            <div class="d-flex justify-content-between">
-
-                                <div>
-
-                                    <div class="fw-semibold">
-                                        5 agreements in legal review
-                                    </div>
-
-                                    <div class="text-muted small">
-                                        Awaiting legal approval
-                                    </div>
-
-                                </div>
-
-                                <span class="badge bg-info-subtle text-info">
-                                    Review
-                                </span>
-
-                            </div>
-
-                        </div>
-
-                    </div>
+                    <div class="list-group list-group-flush" id="attentionRequiredList"></div>
 
                 </div>
 
@@ -1625,83 +681,7 @@
                     </h3>
 
 
-                    <div class="list-group list-group-flush">
-
-                        <div class="list-group-item bg-transparent px-0">
-
-                            <div class="d-flex gap-3">
-
-                                <div class="text-primary fs-4">
-                                    <i class="bi bi-calendar-event"></i>
-                                </div>
-
-                                <div>
-
-                                    <div class="fw-semibold">
-                                        Rent Escalation
-                                    </div>
-
-                                    <div class="text-muted small">
-                                        Apex Capital · Jan 01, 2027
-                                    </div>
-
-                                </div>
-
-                            </div>
-
-                        </div>
-
-
-                        <div class="list-group-item bg-transparent px-0">
-
-                            <div class="d-flex gap-3">
-
-                                <div class="text-warning fs-4">
-                                    <i class="bi bi-file-earmark-check"></i>
-                                </div>
-
-                                <div>
-
-                                    <div class="fw-semibold">
-                                        Agreement Signature
-                                    </div>
-
-                                    <div class="text-muted small">
-                                        Nova Green Foods · Sep 25, 2026
-                                    </div>
-
-                                </div>
-
-                            </div>
-
-                        </div>
-
-
-                        <div class="list-group-item bg-transparent px-0">
-
-                            <div class="d-flex gap-3">
-
-                                <div class="text-success fs-4">
-                                    <i class="bi bi-arrow-repeat"></i>
-                                </div>
-
-                                <div>
-
-                                    <div class="fw-semibold">
-                                        Renewal Meeting
-                                    </div>
-
-                                    <div class="text-muted small">
-                                        Horizon Consulting · Oct 04, 2026
-                                    </div>
-
-                                </div>
-
-                            </div>
-
-                        </div>
-
-                    </div>
+                    <div class="list-group list-group-flush" id="upcomingLeaseEventsList"></div>
 
                 </div>
 
@@ -1717,13 +697,7 @@
          FOOTER
     ========================================================== -->
 
-    <footer class="rep-footer mt-auto">
-
-        &copy; 2026 REPMS Enterprise.
-        All rights reserved.
-        Version 2.6.0.
-
-    </footer>
+    <footer id="appFooter" class="rep-footer mt-auto"></footer>
 
 
 
@@ -1754,8 +728,8 @@
                             Lease Agreement
                         </h5>
 
-                        <div class="text-muted small">
-                            Agreement #LSE-2024-892 · Executed
+                        <div class="text-muted small" id="docModalSubtitle">
+                            Agreement #—
                         </div>
 
                     </div>
@@ -1785,13 +759,13 @@
                                 REPMS ENTERPRISE
                             </div>
 
-                            <div class="text-muted">
+                            <div class="text-muted" id="docAssetSubtitle">
                                 Commercial Lease Agreement
                             </div>
 
                             <div class="mt-3">
 
-                                <span class="badge bg-success-subtle text-success border border-success">
+                                <span class="badge bg-success-subtle text-success border border-success" id="docStatusBadge">
                                     EXECUTED
                                 </span>
 
@@ -1810,8 +784,8 @@
                                     Agreement ID
                                 </div>
 
-                                <div class="fw-semibold">
-                                    #LSE-2024-892
+                                <div class="fw-semibold" id="docAgreementId">
+                                    #—
                                 </div>
 
                             </div>
@@ -1822,8 +796,8 @@
                                     Execution Date
                                 </div>
 
-                                <div class="fw-semibold">
-                                    December 20, 2022
+                                <div class="fw-semibold" id="docExecutionDate">
+                                    —
                                 </div>
 
                             </div>
@@ -1846,8 +820,8 @@
                                     Tenant
                                 </div>
 
-                                <div class="fw-semibold">
-                                    Apex Capital LLC
+                                <div class="fw-semibold" id="docTenantName">
+                                    —
                                 </div>
 
                             </div>
@@ -1861,13 +835,8 @@
                             Section 1: Demised Premises & Term
                         </h5>
 
-                        <p class="text-muted">
-
-                            The landlord leases the premises located at
-                            Skyline Tower — Suite 1201 to the tenant for
-                            the contractual term beginning January 01,
-                            2023 and ending December 31, 2026.
-
+                        <p class="text-muted" id="docPremisesTerm">
+                            —
                         </p>
 
 
@@ -1877,13 +846,8 @@
                             Section 2: Base Rent & Security Deposit
                         </h5>
 
-                        <p class="text-muted">
-
-                            The monthly base rent shall be
-                            $14,250.00. The tenant shall maintain a
-                            security deposit of $28,500.00 according to
-                            the terms of this agreement.
-
+                        <p class="text-muted" id="docRentDeposit">
+                            —
                         </p>
 
 
@@ -1893,11 +857,8 @@
                             Section 3: Rent Escalation & CPI Adjustments
                         </h5>
 
-                        <p class="text-muted">
-
-                            Base rent shall increase by 3.5% annually
-                            according to the agreed escalation schedule.
-
+                        <p class="text-muted" id="docEscalationClause">
+                            —
                         </p>
 
 
@@ -1910,9 +871,8 @@
                         <p class="text-muted">
 
                             The premises shall be used for permitted
-                            commercial office operations. Maintenance
-                            responsibilities shall be allocated according
-                            to the executed lease schedule.
+                            operations. Maintenance responsibilities shall
+                            be allocated according to the executed lease schedule.
 
                         </p>
 
@@ -1920,15 +880,11 @@
                         <!-- SECTION 5 -->
 
                         <h5 class="fw-bold mt-4">
-                            Section 5: Default & Remedies
+                            Section 5: Special Provisions & Notes
                         </h5>
 
-                        <p class="text-muted">
-
-                            Failure to meet payment or contractual
-                            obligations may result in notices, late fees,
-                            or other remedies specified by the agreement.
-
+                        <p class="text-muted" id="docNotes">
+                            —
                         </p>
 
 
@@ -1947,7 +903,7 @@
                                 </div>
 
                                 <div class="text-muted small">
-                                    Digitally signed · Dec 20, 2022
+                                    Authorized Asset Director
                                 </div>
 
                             </div>
@@ -1959,18 +915,50 @@
                                     Tenant Signature
                                 </div>
 
-                                <div class="fw-semibold mt-2">
-                                    Michael Reed
+                                <div class="fw-semibold mt-2" id="docTenantSigner">
+                                    —
                                 </div>
 
-                                <div class="text-muted small">
-                                    Digitally signed · Dec 20, 2022
+                                <div class="text-muted small" id="docTenantSignedDate">
+                                    —
                                 </div>
 
                             </div>
 
                         </div>
 
+                    </div>
+
+                    <div id="docAmendBox" class="border rounded p-4 mt-4 d-none" style="background: var(--color-bg-surface-secondary);">
+                        <h6 class="fw-bold mb-3">Amend Lease Terms</h6>
+                        <form id="docAmendForm" class="row g-3">
+                            <div class="col-md-3">
+                                <label class="form-label small">Monthly Rent ($)</label>
+                                <input type="number" name="monthlyRent" class="form-control form-control-sm" min="0" required>
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label small">End Date</label>
+                                <input type="date" name="endDate" class="form-control form-control-sm" required>
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label small">Escalation (%)</label>
+                                <input type="number" step="0.1" name="escalationRate" class="form-control form-control-sm" min="0" required>
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label small">Lifecycle Stage</label>
+                                <select name="stage" class="form-select form-select-sm">
+                                    <option value="draft">Draft</option>
+                                    <option value="legal">Legal Review</option>
+                                    <option value="signature">Signature Pending</option>
+                                    <option value="active">Active Executed</option>
+                                    <option value="renewal">Renewal Review</option>
+                                    <option value="expired">Expired / M-to-M</option>
+                                </select>
+                            </div>
+                            <div class="col-12 text-end">
+                                <button type="submit" class="btn btn-primary btn-sm">Save Amendments</button>
+                            </div>
+                        </form>
                     </div>
 
                 </div>
@@ -1981,6 +969,7 @@
                     <button
                         type="button"
                         class="btn btn-outline-secondary"
+                        id="docPrintBtn"
                     >
                         <i class="bi bi-printer me-1"></i>
                         Print Agreement
@@ -1989,14 +978,16 @@
                     <button
                         type="button"
                         class="btn btn-outline-primary"
+                        id="docDownloadBtn"
                     >
                         <i class="bi bi-download me-1"></i>
-                        Download Signed PDF
+                        Download Agreement
                     </button>
 
                     <button
                         type="button"
                         class="btn btn-primary"
+                        id="docAmendToggleBtn"
                     >
                         Amend Terms
                     </button>
@@ -2025,7 +1016,7 @@
 
         <div class="modal-dialog modal-lg modal-dialog-scrollable">
 
-            <div class="modal-content">
+            <form class="modal-content" id="createLeaseForm">
 
 
                 <div class="modal-header">
@@ -2072,26 +1063,10 @@
                                 Tenant
                             </label>
 
-                            <select class="form-select">
+                            <select class="form-select" name="tenantName" id="leaseTenantSelect" required>
 
-                                <option selected>
+                                <option value="">
                                     Select tenant
-                                </option>
-
-                                <option>
-                                    Apex Capital LLC
-                                </option>
-
-                                <option>
-                                    OmniHealth Diagnostics
-                                </option>
-
-                                <option>
-                                    Bluefin Logistics
-                                </option>
-
-                                <option>
-                                    Horizon Consulting
                                 </option>
 
                             </select>
@@ -2105,26 +1080,10 @@
                                 Property
                             </label>
 
-                            <select class="form-select">
+                            <select class="form-select" name="property" id="leasePropertySelect" required>
 
-                                <option selected>
+                                <option value="">
                                     Select property
-                                </option>
-
-                                <option>
-                                    Skyline Tower
-                                </option>
-
-                                <option>
-                                    Harborview Condos
-                                </option>
-
-                                <option>
-                                    Metro Logistics Park
-                                </option>
-
-                                <option>
-                                    Grand Plaza Retail
                                 </option>
 
                             </select>
@@ -2140,8 +1099,10 @@
 
                             <input
                                 type="text"
+                                name="unit"
                                 class="form-control"
                                 placeholder="e.g. Suite 1201"
+                                required
                             >
 
                         </div>
@@ -2153,16 +1114,12 @@
                                 Asset Type
                             </label>
 
-                            <select class="form-select">
+                            <select class="form-select" name="assetClass" required>
 
-                                <option selected>
-                                    Select asset type
-                                </option>
-
-                                <option>Commercial</option>
-                                <option>Residential</option>
-                                <option>Retail</option>
-                                <option>Industrial</option>
+                                <option value="Commercial">Commercial</option>
+                                <option value="Residential">Residential</option>
+                                <option value="Retail">Retail</option>
+                                <option value="Industrial">Industrial</option>
 
                             </select>
 
@@ -2187,7 +1144,9 @@
 
                             <input
                                 type="date"
+                                name="startDate"
                                 class="form-control"
+                                required
                             >
 
                         </div>
@@ -2201,7 +1160,9 @@
 
                             <input
                                 type="date"
+                                name="endDate"
                                 class="form-control"
+                                required
                             >
 
                         </div>
@@ -2215,8 +1176,11 @@
 
                             <input
                                 type="number"
+                                name="monthlyRent"
                                 class="form-control"
                                 placeholder="0.00"
+                                min="0"
+                                required
                             >
 
                         </div>
@@ -2230,8 +1194,10 @@
 
                             <input
                                 type="number"
+                                name="securityDeposit"
                                 class="form-control"
                                 placeholder="0.00"
+                                min="0"
                             >
 
                         </div>
@@ -2253,21 +1219,17 @@
                                 Escalation Type
                             </label>
 
-                            <select class="form-select">
+                            <select class="form-select" name="escalationType">
 
-                                <option selected>
-                                    Select escalation
-                                </option>
-
-                                <option>
+                                <option value="Fixed Annual %">
                                     Fixed Annual %
                                 </option>
 
-                                <option>
+                                <option value="CPI Index + %">
                                     CPI Index + %
                                 </option>
 
-                                <option>
+                                <option value="Stepped Rate">
                                     Stepped Rate
                                 </option>
 
@@ -2279,14 +1241,16 @@
                         <div class="col-md-6">
 
                             <label class="form-label">
-                                Annual Increase
+                                Annual Increase (%)
                             </label>
 
                             <input
                                 type="number"
                                 step="0.1"
+                                name="escalationRate"
                                 class="form-control"
-                                placeholder="3.5"
+                                value="3.5"
+                                min="0"
                             >
 
                         </div>
@@ -2301,6 +1265,7 @@
                     </h6>
 
                     <textarea
+                        name="notes"
                         class="form-control"
                         rows="4"
                         placeholder="Enter lease notes..."
@@ -2320,7 +1285,7 @@
                     </button>
 
                     <button
-                        type="button"
+                        type="submit"
                         class="btn btn-primary"
                     >
 
@@ -2332,7 +1297,7 @@
 
                 </div>
 
-            </div>
+            </form>
 
         </div>
 
@@ -2376,7 +1341,8 @@
             <div class="list-group list-group-flush">
 
 
-                <button
+                <a
+                    href="../dev3/maintenance.html"
                     class="list-group-item list-group-item-action bg-transparent py-3"
                 >
 
@@ -2384,10 +1350,11 @@
 
                     Create Work Order
 
-                </button>
+                </a>
 
 
-                <button
+                <a
+                    href="../dev3/financial.html"
                     class="list-group-item list-group-item-action bg-transparent py-3"
                 >
 
@@ -2395,11 +1362,13 @@
 
                     Log Manual Payment
 
-                </button>
+                </a>
 
 
                 <button
+                    type="button"
                     class="list-group-item list-group-item-action bg-transparent py-3"
+                    data-bs-dismiss="offcanvas"
                     data-bs-toggle="modal"
                     data-bs-target="#createLeaseModal"
                 >
@@ -2411,15 +1380,16 @@
                 </button>
 
 
-                <button
+                <a
+                    href="tenants.html"
                     class="list-group-item list-group-item-action bg-transparent py-3"
                 >
 
-                    <i class="bi bi-file-earmark-pdf me-2 text-danger"></i>
+                    <i class="bi bi-people me-2 text-danger"></i>
 
-                    Generate Notice
+                    Tenant Directory
 
-                </button>
+                </a>
 
             </div>
 
@@ -2433,106 +1403,9 @@
          JAVASCRIPT
     ========================================================== -->
 
-    <script
-        src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
-    ></script>
-
-
-    <script>
-
-        /* =====================================================
-           THEME MANAGEMENT
-        ====================================================== */
-
-        const getStoredTheme = () => {
-            return localStorage.getItem("theme") || "light";
-        };
-
-
-        const setStoredTheme = (theme) => {
-            localStorage.setItem("theme", theme);
-        };
-
-
-        const setTheme = (theme) => {
-
-            document.documentElement.setAttribute(
-                "data-bs-theme",
-                theme
-            );
-
-
-            const icons =
-                document.querySelectorAll(
-                    ".theme-icon"
-                );
-
-
-            icons.forEach((icon) => {
-
-                if (theme === "dark") {
-
-                    icon.classList.remove(
-                        "bi-moon-fill"
-                    );
-
-                    icon.classList.add(
-                        "bi-sun-fill"
-                    );
-
-                } else {
-
-                    icon.classList.remove(
-                        "bi-sun-fill"
-                    );
-
-                    icon.classList.add(
-                        "bi-moon-fill"
-                    );
-
-                }
-
-            });
-
-        };
-
-
-        setTheme(getStoredTheme());
-
-
-        function toggleTheme() {
-
-            const currentTheme =
-                document.documentElement.getAttribute(
-                    "data-bs-theme"
-                );
-
-
-            const newTheme =
-                currentTheme === "light"
-                    ? "dark"
-                    : "light";
-
-
-            setTheme(newTheme);
-
-            setStoredTheme(newTheme);
-
-        }
-
-
-        document
-            .querySelectorAll(".theme-toggle-btn")
-            .forEach((button) => {
-
-                button.addEventListener(
-                    "click",
-                    toggleTheme
-                );
-
-            });
-
-    </script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../assets/js/shell.js"></script>
+    <script src="../assets/js/leases.js"></script>
 
 </body>
 
