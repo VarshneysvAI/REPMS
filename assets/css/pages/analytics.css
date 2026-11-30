@@ -98,3 +98,16 @@
   font-size: 0.9rem;
   color: #10b981;
 }
+
+.page-analytics .rep-timeline-item[role="button"] {
+  cursor: pointer;
+}
+
+.page-analytics .rep-timeline-item.is-verified .rep-timeline-content {
+  border-color: #10b981;
+}
+
+.page-analytics .rep-milestone-verification {
+  font-size: 0.65rem;
+  vertical-align: middle;
+}
