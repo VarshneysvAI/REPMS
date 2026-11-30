@@ -542,25 +542,25 @@
           <form id="tourForm" onsubmit="handleTourSubmit(event)">
             <div class="mb-3">
               <label class="form-label text-muted small fw-medium">Target Vacancy / Property</label>
-              <input type="text" class="form-control bg-dark border-secondary text-white" id="tourUnitInput" value="Suite 1204 — Grand Horizon Tower" required>
+              <input type="text" class="form-control bg-dark border-secondary text-white" id="tourUnitInput" name="unit" value="Suite 1204 — Grand Horizon Tower" required>
             </div>
             <div class="mb-3">
               <label class="form-label text-muted small fw-medium">Prospective Tenant / Company</label>
-              <input type="text" class="form-control bg-dark border-secondary text-white" placeholder="e.g. Acme Corporation or John Doe" required>
+              <input type="text" class="form-control bg-dark border-secondary text-white" name="name" placeholder="e.g. Acme Corporation or John Doe" required>
             </div>
             <div class="row g-2 mb-3">
               <div class="col-6">
                 <label class="form-label text-muted small fw-medium">Tour Date</label>
-                <input type="date" class="form-control bg-dark border-secondary text-white" required>
+                <input type="date" class="form-control bg-dark border-secondary text-white" name="date" required>
               </div>
               <div class="col-6">
                 <label class="form-label text-muted small fw-medium">Tour Time</label>
-                <input type="time" class="form-control bg-dark border-secondary text-white" required>
+                <input type="time" class="form-control bg-dark border-secondary text-white" name="time" required>
               </div>
             </div>
             <div class="mb-3">
               <label class="form-label text-muted small fw-medium">Tour Format</label>
-              <select class="form-select bg-dark border-secondary text-white">
+              <select class="form-select bg-dark border-secondary text-white" name="format">
                 <option value="in-person" selected>In-Person Guided Tour</option>
                 <option value="virtual-3d">3D Virtual Matterport Tour</option>
                 <option value="self-guided">Self-Guided Smart Keypad Access</option>
@@ -568,7 +568,7 @@
             </div>
             <div class="mb-3">
               <label class="form-label text-muted small fw-medium">Assigned Leasing Agent</label>
-              <select class="form-select bg-dark border-secondary text-white">
+              <select class="form-select bg-dark border-secondary text-white" name="agent">
                 <option selected>Sarah Jenkins (Senior Director)</option>
                 <option>Marcus Vance (Commercial Agent)</option>
                 <option>Elena Vance (Residential Agent)</option>
@@ -596,11 +596,11 @@
           <form onsubmit="handleAddLeadSubmit(event)">
             <div class="mb-3">
               <label class="form-label text-muted small fw-medium">Company or Applicant Name</label>
-              <input type="text" class="form-control bg-dark border-secondary text-white" placeholder="e.g. Apex Global Corp" required>
+              <input type="text" class="form-control bg-dark border-secondary text-white" name="name" placeholder="e.g. Apex Global Corp" required>
             </div>
             <div class="mb-3">
               <label class="form-label text-muted small fw-medium">Asset Class Interest</label>
-              <select class="form-select bg-dark border-secondary text-white">
+              <select class="form-select bg-dark border-secondary text-white" name="category">
                 <option value="office">Class-A Commercial Office</option>
                 <option value="residential">Residential Multi-Family</option>
                 <option value="industrial">Industrial Logistics</option>
@@ -609,11 +609,11 @@
             </div>
             <div class="mb-3">
               <label class="form-label text-muted small fw-medium">Estimated Monthly Income / Revenue Ratio</label>
-              <input type="text" class="form-control bg-dark border-secondary text-white" placeholder="e.g. 4.5x Rent Coverage">
+              <input type="text" class="form-control bg-dark border-secondary text-white" name="incomeRatio" placeholder="e.g. 4.5x Rent Coverage">
             </div>
             <div class="mb-3">
               <label class="form-label text-muted small fw-medium">Lead Source</label>
-              <select class="form-select bg-dark border-secondary text-white">
+              <select class="form-select bg-dark border-secondary text-white" name="source">
                 <option>Direct Broker Referral</option>
                 <option>CoStar Commercial Listing</option>
                 <option>Zillow Marketplace</option>
@@ -664,37 +664,7 @@
       btn.addEventListener('click', toggleTheme);
     });
 
-    // Vacancy Filter Functionality
-    function filterUnits(category, btn) {
-      document.querySelectorAll('.rep-filter-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-
-      const items = document.querySelectorAll('.unit-item');
-      items.forEach(item => {
-        if (category === 'all' || item.getAttribute('data-category') === category) {
-          item.style.display = 'block';
-        } else {
-          item.style.display = 'none';
-        }
-      });
-    }
-
-    // Modal Helper
-    function setTourUnit(unitName) {
-      document.getElementById('tourUnitInput').value = unitName;
-    }
-
-    function handleTourSubmit(e) {
-      e.preventDefault();
-      alert('Tour scheduled successfully! Notification dispatched to agent.');
-      bootstrap.Modal.getInstance(document.getElementById('scheduleTourModal')).hide();
-    }
-
-    function handleAddLeadSubmit(e) {
-      e.preventDefault();
-      alert('New prospective lead added to CRM pipeline!');
-      bootstrap.Modal.getInstance(document.getElementById('addLeadModal')).hide();
-    }
   </script>
+  <script src="../assets/js/leasing.js"></script>
 </body>
 </html>

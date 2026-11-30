@@ -1,0 +1,234 @@
+(function () {
+  const DB_KEY = 'REPMS_DATABASE_V1';
+  const STAGES = ['inquiry', 'tour_booked', 'application', 'credit_check', 'lease_sent'];
+  const CATEGORY_BADGES = {
+    office: 'bg-primary-subtle text-primary border border-primary-subtle',
+    residential: 'bg-info-subtle text-info border border-info-subtle',
+    industrial: 'bg-warning-subtle text-warning border border-warning-subtle',
+    retail: 'bg-success-subtle text-success border border-success-subtle'
+  };
+
+  function newLeadId() {
+    return `lead-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+  }
+
+  function escapeHtml(value) {
+    return String(value ?? '').replace(/[&<>"']/g, character => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    })[character]);
+  }
+
+  function toast(message, type) {
+    if (typeof window.repms?.toast === 'function') {
+      window.repms.toast(message, type);
+      return;
+    }
+
+    let container = document.getElementById('repmsToastBox');
+    if (!container) {
+      container = document.createElement('div');
+      container.id = 'repmsToastBox';
+      container.className = 'toast-container position-fixed bottom-0 end-0 p-3';
+      container.style.zIndex = '1090';
+      document.body.appendChild(container);
+    }
+    const element = document.createElement('div');
+    element.className = `toast align-items-center text-bg-${type || 'success'} border-0`;
+    element.setAttribute('role', 'status');
+    element.innerHTML = '<div class="d-flex"><div class="toast-body"></div><button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button></div>';
+    element.querySelector('.toast-body').textContent = message;
+    container.appendChild(element);
+    element.addEventListener('hidden.bs.toast', () => element.remove());
+    new bootstrap.Toast(element, { delay: 2500 }).show();
+  }
+
+  function readDatabase() {
+    const db = typeof window.REPMS_STORE?.read === 'function'
+      ? window.REPMS_STORE.read()
+      : JSON.parse(localStorage.getItem(DB_KEY) || '{"properties":[],"recentActivity":[],"leads":[],"esg":{}}');
+    if (!Array.isArray(db.leads)) db.leads = [];
+    if (!Array.isArray(db.recentActivity)) db.recentActivity = [];
+    return db;
+  }
+
+  function saveDatabase(db, activity) {
+    if (typeof window.REPMS_STORE?.save === 'function') {
+      window.REPMS_STORE.save(db, activity);
+    } else {
+      if (activity) db.recentActivity = [activity, ...db.recentActivity].slice(0, 8);
+      localStorage.setItem(DB_KEY, JSON.stringify(db));
+    }
+  }
+
+  function seedLeadsFromCards() {
+    return [...document.querySelectorAll('.crm-column')].flatMap((column, stageIndex) =>
+      [...column.querySelectorAll('.crm-card')].map((card, cardIndex) => {
+        const categoryBadge = card.querySelector('.crm-applicant-name')?.parentElement.querySelector('.badge');
+        const category = categoryBadge?.textContent.trim().toLowerCase() || 'office';
+        const text = [...card.querySelectorAll('.crm-card > div:last-child span')]
+          .map(element => element.textContent.trim()).filter(Boolean);
+        return {
+          id: `seed-lead-${stageIndex}-${cardIndex}`,
+          name: card.querySelector('.crm-applicant-name')?.textContent.trim() || 'Prospective tenant',
+          category,
+          unit: card.querySelector('.crm-target-unit')?.textContent.replace(/^\s*/, '').trim() || 'Unit not specified',
+          stage: STAGES[stageIndex],
+          incomeRatio: text[0] || '',
+          source: text[1] || ''
+        };
+      })
+    );
+  }
+
+  function renderKanban(db) {
+    const columns = [...document.querySelectorAll('.crm-column')];
+    columns.forEach((column, stageIndex) => {
+      const stage = STAGES[stageIndex];
+      const leads = db.leads.filter(lead => lead.stage === stage);
+      const count = column.querySelector('.crm-column-header .badge');
+      if (count) count.textContent = leads.length;
+      column.querySelectorAll('.crm-card').forEach(card => card.remove());
+
+      const fragment = document.createDocumentFragment();
+      leads.forEach(lead => {
+        const card = document.createElement('div');
+        card.className = `crm-card${stage === 'lease_sent' ? ' border-success border-opacity-50' : ''}`;
+        const category = String(lead.category || 'office').toLowerCase();
+        const details = [lead.incomeRatio, lead.source].filter(Boolean);
+        if (lead.tourDate || lead.tourTime) {
+          details.unshift([lead.tourDate, lead.tourTime].filter(Boolean).join(' '));
+        }
+        card.innerHTML = `
+          <div class="d-flex justify-content-between align-items-start mb-2">
+            <span class="crm-applicant-name">${escapeHtml(lead.name || 'Prospective tenant')}</span>
+            <span class="badge ${CATEGORY_BADGES[category] || CATEGORY_BADGES.office}" style="font-size:0.65rem;">${escapeHtml(category)}</span>
+          </div>
+          <div class="crm-target-unit mb-2">${escapeHtml(lead.unit || 'Unit not specified')}</div>
+          <div class="d-flex justify-content-between align-items-center gap-2">
+            <span class="crm-metric-badge">${escapeHtml(details[0] || 'New lead')}</span>
+            ${stage === 'lease_sent'
+              ? `<span class="badge bg-success-subtle text-success border border-success-subtle" style="font-size:0.7rem;">${escapeHtml(details[1] || 'Out for Signature')}</span>`
+              : `<span class="text-muted small">${escapeHtml(details[1] || '')}</span><button type="button" class="btn btn-link btn-sm p-0 text-nowrap lead-advance-btn" data-lead-id="${escapeHtml(lead.id)}">Advance &rarr;</button>`}
+          </div>`;
+        fragment.appendChild(card);
+      });
+
+      column.appendChild(fragment);
+    });
+  }
+
+  function categoryForUnit(unit) {
+    const vacancy = [...document.querySelectorAll('.unit-item')].find(item =>
+      item.textContent.toLowerCase().includes(unit.toLowerCase())
+    );
+    return vacancy?.dataset.category || 'office';
+  }
+
+  window.filterUnits = function (category, button) {
+    document.querySelectorAll('.rep-filter-btn').forEach(item => item.classList.remove('active'));
+    button?.classList.add('active');
+    document.querySelectorAll('.unit-item').forEach(item => {
+      item.style.display = category === 'all' || item.dataset.category === category ? '' : 'none';
+    });
+  };
+
+  window.setTourUnit = function (unitName) {
+    const input = document.getElementById('tourUnitInput');
+    if (input) input.value = unitName;
+  };
+
+  window.handleTourSubmit = function (event) {
+    event.preventDefault();
+    const form = event.currentTarget;
+    const values = Object.fromEntries(new FormData(form));
+    const db = readDatabase();
+    const lead = {
+      id: newLeadId(),
+      name: values.name.trim(),
+      category: categoryForUnit(values.unit),
+      unit: values.unit.trim(),
+      stage: 'tour_booked',
+      tourDate: values.date,
+      tourTime: values.time,
+      tourFormat: values.format,
+      assignedAgent: values.agent,
+      source: 'Scheduled tour'
+    };
+    db.leads.unshift(lead);
+    saveDatabase(db, {
+      property: lead.unit,
+      icon: 'bi-calendar-event text-primary',
+      event: `Property Tour Scheduled: ${lead.name}`,
+      status: 'Booked',
+      badge: 'info',
+      time: 'Just now'
+    });
+    renderKanban(db);
+    bootstrap.Modal.getOrCreateInstance(document.getElementById('scheduleTourModal')).hide();
+    form.reset();
+    toast('Tour scheduled successfully! Notification dispatched to agent.');
+  };
+
+  window.handleAddLeadSubmit = function (event) {
+    event.preventDefault();
+    const form = event.currentTarget;
+    const values = Object.fromEntries(new FormData(form));
+    const db = readDatabase();
+    db.leads.unshift({
+      id: newLeadId(),
+      name: values.name.trim(),
+      category: values.category,
+      unit: 'Unit not specified',
+      stage: 'inquiry',
+      incomeRatio: values.incomeRatio.trim(),
+      source: values.source
+    });
+    saveDatabase(db, {
+      property: 'Leasing Pipeline',
+      icon: 'bi-person-plus text-success',
+      event: `New Prospective Lead: ${values.name.trim()}`,
+      status: 'Inquiry',
+      badge: 'success',
+      time: 'Just now'
+    });
+    renderKanban(db);
+    bootstrap.Modal.getOrCreateInstance(document.getElementById('addLeadModal')).hide();
+    form.reset();
+    toast('New prospective lead added to CRM pipeline!');
+  };
+
+  document.querySelector('.crm-kanban-wrapper')?.addEventListener('click', event => {
+    const button = event.target.closest('.lead-advance-btn');
+    if (!button) return;
+    const db = readDatabase();
+    const lead = db.leads.find(item => item.id === button.dataset.leadId);
+    if (!lead) return;
+    const nextStage = STAGES[STAGES.indexOf(lead.stage) + 1];
+    if (!nextStage) return;
+    lead.stage = nextStage;
+    saveDatabase(db, {
+      property: lead.unit || 'Leasing Pipeline',
+      icon: 'bi-arrow-right-circle text-primary',
+      event: `Lead Advanced: ${lead.name}`,
+      status: nextStage.replace('_', ' '),
+      badge: 'primary',
+      time: 'Just now'
+    });
+    renderKanban(db);
+    toast(`${lead.name} advanced to ${nextStage.replace('_', ' ')}.`);
+  });
+
+  function initialize() {
+    const db = readDatabase();
+    if (!db.leads.length) {
+      db.leads = seedLeadsFromCards();
+      if (db.leads.length) saveDatabase(db);
+    }
+    renderKanban(db);
+  }
+
+  Promise.resolve(window.REPMS_STORE?.ready).then(initialize).catch(error => {
+    console.error('Unable to initialize the leasing CRM:', error);
+    toast('The leasing pipeline could not be loaded.', 'danger');
+  });
+})();
